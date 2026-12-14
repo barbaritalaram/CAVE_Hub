@@ -24,3 +24,7 @@ Para publicarlo con GitHub Pages: Settings → Pages → Deploy from branch → 
 - **Confidencialidad primero:** datos por club separados, solo agregados anónimos (mínimo 5 casos de 3 clubes) en productos de inteligencia, sin datos personales.
 - **Humano en el circuito:** ningún informe o correo externo sale sin aprobación de un ejecutivo.
 - **Trazabilidad:** toda cifra y respuesta del agente cita su fuente.
+
+## Video
+
+`video/cave-hub-video.mp4` (52 s, 1080p): recorrido en motion design por la plataforma. `composicion.html` es la animación (función `render(t)`), `render.js` la exporta cuadro a cuadro con Playwright y `musica.py` genera la música original.
