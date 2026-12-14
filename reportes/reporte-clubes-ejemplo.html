@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chile Port Claims Intelligence · Q4 2026 (sample)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy-900:#001050;--navy-800:#1E305F;--navy-600:#374C80;--cyan:#00B9F9;--cyan-600:#0093C7;--ice:#EEF4FA;--ice-100:#D0E0F0;
+--ink:#141B2D;--ink-7:#3B4458;--ink-5:#6B7387;--line:#E2E6EE;--canvas:#F5F7FB;--series:#3657B8;--ctx:#A3ABBD;
+--ok:#1E8E5A;--ok-t:#E5F4EC;--warn:#B7791F;--warn-t:#FBF2E1;--risk:#C2410C;--risk-t:#FCEDE4;--crit:#B42318;--crit-t:#FBE9E7;--font:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#DDE3EC;font-family:var(--font);color:var(--ink);font-size:13.5px;line-height:1.55}
+.sample{background:#FFF6DA;color:#6B4E00;text-align:center;font-size:12px;padding:6px;font-weight:500}
+.page{width:900px;max-width:100%;margin:24px auto;background:#fff;box-shadow:0 10px 40px rgba(20,27,45,.15)}
+.cover{background:linear-gradient(160deg,var(--navy-900),var(--navy-800) 65%,var(--navy-600));color:#fff;padding:56px 56px 90px;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-46px;height:100px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0}
+.brandrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600}
+.seal{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--navy-900) inset}
+.seal span{background:var(--navy-900);color:#fff;font-size:9px;font-weight:700;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.cover h1{font-size:38px;font-weight:300;margin:40px 0 6px;line-height:1.15}.cover h1 b{font-weight:700}
+.cover .meta{opacity:.8;font-size:13px}
+.cover .to{margin-top:26px;display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:8px 12px;font-size:12px}
+.body{padding:16px 56px 48px}
+h2{font-size:19px;font-weight:600;color:var(--navy-800);margin:38px 0 4px}
+h2 small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan-600);font-weight:700;margin-bottom:4px}
+.lead{color:var(--ink-7);margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{font-size:11.5px;color:var(--ink-5);font-weight:500}.kpi .v{font-size:26px;font-weight:600;color:var(--navy-800);font-variant-numeric:tabular-nums}.kpi .d{font-size:11.5px;color:var(--ink-5)}
+.up{color:var(--risk);font-weight:600}.dn{color:var(--ok);font-weight:600}
+.summary{background:var(--ice);border-left:4px solid var(--navy-800);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:18px}
+.summary ol{margin:6px 0 0;padding-left:20px}.summary li{margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.chart{position:relative}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,27,45,.14);border-radius:6px;padding:6px 9px;font-size:11.5px;display:none;white-space:nowrap;z-index:2}
+.hb{display:grid;grid-template-columns:118px 1fr 74px;gap:10px;align-items:center;font-size:12.5px;margin:7px 0}
+.hb .tr{height:14px;position:relative}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--navy-800);border-radius:0 4px 4px 0}
+.hb .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-7)}
+.hb .n small{font-weight:500;color:var(--ink-5)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--ink-7);margin:6px 0}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:16px;height:2px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-5);background:var(--ice);padding:8px 10px;font-weight:600}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;gap:5px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.st.crit{background:var(--crit-t);color:var(--crit)}.st.risk{background:var(--risk-t);color:var(--risk)}.st.warn{background:var(--warn-t);color:var(--warn)}.st.ok{background:var(--ok-t);color:var(--ok)}
+.cal{display:grid;grid-template-columns:120px repeat(12,1fr);gap:3px;font-size:11px;margin-top:10px}
+.cal div{height:24px;border-radius:3px;display:grid;place-items:center}
+.cal .h{color:var(--ink-5);font-weight:600;height:18px}
+.cal .r{justify-content:start;place-items:center start;color:var(--ink-7);font-weight:500}
+.c0{background:#F1F4F9}.c1{background:#D6DEF0}.c2{background:#9DB0DD}.c3{background:#5674C2}.c4{background:#1E305F}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.rec div{border:1px solid var(--line);border-radius:10px;padding:14px;font-size:12.5px}
+.rec b{display:block;color:var(--navy-800);margin-bottom:4px;font-size:13px}
+.rec .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan-600);margin-bottom:6px}
+.case{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:10px;display:grid;grid-template-columns:1fr 200px;gap:20px}
+.case .facts div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0;font-size:12px}
+.case .facts div:first-child{border:0}
+.conf{background:var(--canvas);border-radius:10px;padding:16px 20px;font-size:12.5px;color:var(--ink-7);margin-top:12px}
+.conf ul{margin:6px 0 0;padding-left:18px}
+footer{border-top:1px solid var(--line);padding:18px 56px;font-size:11px;color:var(--ink-5);display:flex;justify-content:space-between}
+.note{font-size:11.5px;color:var(--ink-5);margin-top:6px}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0}.sample{display:none}}
+</style>
+</head>
+<body>
+<div class="sample">Sample report with fictional data, prepared to illustrate a possible CAVE product. / Reporte de ejemplo con datos ficticios.</div>
+<div class="page">
+  <div class="cover">
+    <div class="brandrow"><div class="seal"><span>CAVE</span></div>Cave Group · P&amp;I Correspondents since 1970</div>
+    <h1><b>Chile Port Claims</b><br>Intelligence Report</h1>
+    <div class="meta">Q4 2026 · October to December 2026 · Issued 12-01-2027</div>
+    <div class="to">Prepared for: <b>[Club name]</b> · Loss Prevention &amp; Claims Departments</div>
+  </div>
+
+  <div class="body">
+    <h2><small>01 · Summary</small>Wet bulk cargo and reefer failures drove the quarter</h2>
+    <p class="lead">CAVE attended 214 incidents in Chilean ports this quarter across all clubs, 9% more than Q4 2025. Your members were involved in 31 of them.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Incidents, all clubs</div><div class="v">214</div><div class="d"><span class="up">+9%</span> vs Q4 2025</div></div>
+      <div class="kpi"><div class="l">Your members' incidents</div><div class="v">31</div><div class="d">14% of the market</div></div>
+      <div class="kpi"><div class="l">First on-site response</div><div class="v">2.6 h</div><div class="d"><span class="dn">−0.4 h</span> vs Q3 2026</div></div>
+      <div class="kpi"><div class="l">Port closure days (swell)</div><div class="v">23</div><div class="d">Valparaíso + San Antonio</div></div>
+    </div>
+    <div class="summary"><b>Three things to act on</b>
+      <ol>
+        <li><b>Copper concentrate loaded in rain</b> accounted for 4 of the 6 largest cargo claims. All four lacked a signed rain letter before loading resumed.</li>
+        <li><b>Reefer temperature failures</b> rose 2.3 times during the cherry export peak (November to December). Most began during waiting time after swell closures.</li>
+        <li><b>Port congestion after swell closures</b> concentrated handling damage in the first 48 hours after reopening in San Antonio.</li>
+      </ol>
+    </div>
+
+    <h2><small>02 · Where</small>San Antonio concentrates 38% of incidents</h2>
+    <p class="lead">Incidents attended by CAVE, Q4 2026, all clubs, with average cost per incident in US$ thousands.</p>
+    <div class="chart" id="ports"></div>
+
+    <h2><small>03 · When</small>Claims track the swell season and the fruit export peak</h2>
+    <p class="lead">Monthly incidents attended by CAVE, all clubs. The 2026 line sits above 2025 from July, driven by swell closures and reefer claims.</p>
+    <div class="legend"><span><i style="background:var(--series);height:3px"></i>2026</span><span><i style="background:var(--ctx);border-top:2px dashed var(--ctx);height:0"></i>2025</span></div>
+    <div class="chart"><svg id="months" width="100%" viewBox="0 0 788 240"></svg><div class="tip" id="mtip"></div></div>
+
+    <h2><small>04 · What</small>Cargo type and cause</h2>
+    <div class="two">
+      <div><p class="lead" style="margin-bottom:4px">Incidents by cargo type, Q4 2026</p><div class="chart" id="cargo"></div></div>
+      <div><p class="lead" style="margin-bottom:4px">Incidents by primary cause, Q4 2026</p><div class="chart" id="cause"></div></div>
+    </div>
+
+    <h2><small>05 · Your members</small>How your members compare with the market</h2>
+    <p class="lead">Your entered vessels, Q4 2026, against the average of all clubs in Chilean ports.</p>
+    <table>
+      <thead><tr><th>Indicator</th><th style="text-align:right">Your members</th><th style="text-align:right">All clubs</th><th>Reading</th></tr></thead>
+      <tbody>
+        <tr><td>Incidents per 100 port calls</td><td class="num">3.1</td><td class="num">2.7</td><td><span class="st warn">! Above market</span></td></tr>
+        <tr><td>Share of cargo claims with complete documentation at day 7</td><td class="num">71%</td><td class="num">64%</td><td><span class="st ok">✓ Better</span></td></tr>
+        <tr><td>Average days to close minor cargo claims</td><td class="num">48</td><td class="num">55</td><td><span class="st ok">✓ Better</span></td></tr>
+        <tr><td>Crew injury cases</td><td class="num">4</td><td class="num">2.1 avg</td><td><span class="st risk">▲ Review</span></td></tr>
+        <tr><td>Recoveries obtained from third parties</td><td class="num">US$ 182k</td><td class="num">—</td><td>3 claims against terminals</td></tr>
+      </tbody>
+    </table>
+
+    <h2><small>06 · Risk calendar</small>When each risk peaks in Chilean ports</h2>
+    <p class="lead">Relative incident intensity by month, from CAVE cases 2019–2026. Darker means more incidents.</p>
+    <div class="cal" id="cal"></div>
+    <div class="legend" style="margin-top:10px;font-size:11px"><span>Lower</span><span class="c0" style="width:22px;height:12px;border-radius:2px"></span><span class="c1" style="width:22px;height:12px;border-radius:2px"></span><span class="c2" style="width:22px;height:12px;border-radius:2px"></span><span class="c3" style="width:22px;height:12px;border-radius:2px"></span><span class="c4" style="width:22px;height:12px;border-radius:2px"></span><span>Higher</span></div>
+
+    <h2><small>07 · Case of the quarter</small>Wet copper concentrate, San Antonio</h2>
+    <div class="case">
+      <div>
+        <p style="margin-top:0">A bulk carrier continued loading copper concentrate during light rain after a short stoppage. At discharge, moisture exceeded the transportable moisture limit in two holds. The receiver claimed contamination and shortage.</p>
+        <p><b>What made the difference:</b> independent sampling at the load port within 24 hours and photographs of hatch covers during the rain. The claim settled at 38% of the amount first claimed.</p>
+        <p style="margin-bottom:0"><b>Lesson for members:</b> stop loading at first rain, close hatches, require a signed rain letter and log the times.</p>
+      </div>
+      <div class="facts">
+        <div><span>Club</span><b>Anonymised</b></div><div><span>Claimed</span><b>US$ 410k</b></div><div><span>Settled</span><b>US$ 156k</b></div><div><span>Days to settle</span><b>63</b></div><div><span>CAVE on site</span><b>2 h</b></div>
+      </div>
+    </div>
+
+    <h2><small>08 · Recommendations</small>Loss prevention for next quarter</h2>
+    <div class="rec">
+      <div><span class="tag">Bulk carriers</span><b>Rain protocol in winter</b>From June to August, brief masters calling San Antonio and Ventanas on rain stoppages, rain letters and sampling.</div>
+      <div><span class="tag">Reefers</span><b>Plan for swell closures</b>Check generator fuel and power supply for reefers waiting at anchor; ask shippers for continuous temperature logs.</div>
+      <div><span class="tag">Ro-Ro</span><b>Reopening surge</b>Increase tally and lashing checks in the first 48 hours after a port reopens.</div>
+    </div>
+
+    <h2><small>09 · Method and confidentiality</small>How this report protects your data</h2>
+    <div class="conf">
+      Figures come from incidents attended by CAVE in Chilean ports, combined with public data on port closures (Chilean Navy / SHOA) and port calls.
+      <ul>
+        <li>Market figures are aggregated across all clubs. No other club, member, vessel or claim can be identified.</li>
+        <li>A figure is shown only when it combines at least 5 incidents from at least 3 different clubs.</li>
+        <li>Each club sees its own members' detail only in its own edition.</li>
+        <li>Personal data (crew health, names, ID numbers) is never included.</li>
+        <li>Data is processed in line with Chile's personal data protection law and each club's confidentiality terms.</li>
+      </ul>
+    </div>
+  </div>
+  <footer><span>CAVE y Cía. Ltda. · Valparaíso, Chile</span><span>Confidential · prepared for [Club name] · Sample with fictional data</span></footer>
+</div>
+<script>
+function hbars(el,rows,unit){const m=Math.max(...rows.map(r=>r[1]));document.getElementById(el).innerHTML=rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="tr"><i style="width:${r[1]/m*100}%"></i></div><span class="n">${r[1]}${r[2]?` <small>· ${r[2]}</small>`:''}</span></div>`).join('')}
+hbars('ports',[['San Antonio',81,'US$ 42k'],['Valparaíso',47,'US$ 38k'],['Coronel',22,'US$ 29k'],['Antofagasta',19,'US$ 51k'],['Mejillones',15,'US$ 64k'],['Quintero',12,'US$ 33k'],['Others',18,'US$ 21k']]);
+hbars('cargo',[['Dry containers',58],['Reefer containers',52],['Mineral bulk',41],['Ro-Ro vehicles',33],['Liquid bulk',16],['General cargo',14]]);
+hbars('cause',[['Handling',61],['Water / moisture',49],['Temperature',44],['Shortage',33],['Collision / contact',15],['Theft',12]]);
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const a25=[52,49,51,47,55,63,68,66,57,58,66,72],a26=[54,50,53,49,58,67,76,74,61,63,72,79];
+(function(){const W=788,H=240,p={l:36,r:16,t:12,b:26},max=90;const x=i=>p.l+i*(W-p.l-p.r)/11,y=v=>H-p.b-v/max*(H-p.t-p.b);let s='';
+for(let g=0;g<=max;g+=30)s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(g)}" y2="${y(g)}" stroke="#E2E6EE"/><text x="${p.l-8}" y="${y(g)+4}" font-size="10.5" fill="#6B7387" text-anchor="end">${g}</text>`;
+s+=`<rect x="${x(5)}" y="${p.t}" width="${x(7)-x(5)}" height="${H-p.b-p.t}" fill="#EEF4FA"/><text x="${(x(5)+x(7))/2}" y="${p.t+12}" font-size="10" fill="#374C80" text-anchor="middle" font-weight="600">Swell season</text>`;
+s+=`<rect x="${x(10)}" y="${p.t}" width="${x(11)-x(10)}" height="${H-p.b-p.t}" fill="#EEF4FA"/><text x="${(x(10)+x(11))/2}" y="${p.t+12}" font-size="10" fill="#374C80" text-anchor="middle" font-weight="600">Fruit peak</text>`;
+M.forEach((m,i)=>s+=`<text x="${x(i)}" y="${H-8}" font-size="10.5" fill="#6B7387" text-anchor="middle">${m}</text>`);
+s+=`<polyline fill="none" stroke="#A3ABBD" stroke-width="2" stroke-dasharray="5 4" points="${a25.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+s+=`<polyline fill="none" stroke="#3657B8" stroke-width="2" points="${a26.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+s+=`<line id="cr" y1="${p.t}" y2="${H-p.b}" stroke="#B7BDCA" stroke-dasharray="3 3" style="display:none"/><g id="dt"></g><rect id="hit" x="${p.l}" y="0" width="${W-p.l-p.r}" height="${H}" fill="transparent"/>`;
+const svg=document.getElementById('months');svg.innerHTML=s;const tip=document.getElementById('mtip');
+document.getElementById('hit').onmousemove=e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(11,Math.round((sx-p.l)/((W-p.l-p.r)/11))));
+const c=document.getElementById('cr');c.style.display='';c.setAttribute('x1',x(i));c.setAttribute('x2',x(i));
+document.getElementById('dt').innerHTML=`<circle cx="${x(i)}" cy="${y(a25[i])}" r="4" fill="#A3ABBD" stroke="#fff" stroke-width="2"/><circle cx="${x(i)}" cy="${y(a26[i])}" r="4.5" fill="#3657B8" stroke="#fff" stroke-width="2"/>`;
+tip.style.display='block';tip.innerHTML=`<b>${M[i]}</b> · 2026: <b>${a26[i]}</b> · 2025: ${a25[i]}`;const px=x(i)*r.width/W;tip.style.left=(px>r.width*.7?px-170:px+12)+'px';tip.style.top='20px'};
+document.getElementById('hit').onmouseleave=()=>{tip.style.display='none';document.getElementById('cr').style.display='none';document.getElementById('dt').innerHTML=''};})();
+const cal=[['Wet bulk cargo',[0,0,1,1,2,4,4,3,2,1,0,0]],['Reefer failures',[3,2,2,1,1,1,1,1,1,2,4,4]],['Swell closures',[1,1,1,2,3,4,4,4,3,2,1,1]],['Handling damage',[2,2,2,2,2,3,3,3,2,2,3,3]],['Crew injuries',[2,2,2,2,2,2,2,2,2,2,2,3]]];
+document.getElementById('cal').innerHTML='<div class="h"></div>'+M.map(m=>`<div class="h">${m}</div>`).join('')+cal.map(r=>`<div class="r">${r[0]}</div>`+r[1].map((v,i)=>`<div class="c${v}" title="${r[0]} · ${M[i]}"></div>`).join('')).join('');
+</script>
+</body>
+</html>
